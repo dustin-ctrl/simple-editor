@@ -542,6 +542,12 @@ private struct StatusBar: View {
     }
 }
 
+private final class RetroPasteTextView: NSTextView {
+    override func paste(_ sender: Any?) {
+        pasteAsPlainText(sender)
+    }
+}
+
 private struct RetroTextEditor: NSViewRepresentable {
     @Binding var text: String
     @Binding var rtfData: Data?
@@ -560,7 +566,7 @@ private struct RetroTextEditor: NSViewRepresentable {
         scrollView.drawsBackground = true
         scrollView.backgroundColor = .textBackgroundColor
 
-        let textView = NSTextView()
+        let textView = RetroPasteTextView()
         textView.delegate = context.coordinator
         if let rtfData,
            let attributedText = try? NSAttributedString(
