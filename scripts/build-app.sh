@@ -34,6 +34,8 @@ xcrun swiftc \
     -sdk "$SDK_PATH" \
     -framework SwiftUI \
     -framework WidgetKit \
+    -Xlinker -e \
+    -Xlinker _NSExtensionMain \
     "$ROOT_DIR/Widget/SimpleEditorWidget.swift" \
     -o "$WIDGET_CONTENTS_DIR/MacOS/SimpleEditorWidgetExtension"
 cp "$ROOT_DIR/Widget/Info.plist" "$WIDGET_CONTENTS_DIR/Info.plist"
